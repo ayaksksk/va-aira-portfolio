@@ -1,0 +1,237 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aira Lyn | E-commerce Specialist &amp; VA Portfolio</title>
+    <meta name="description" content="Professional Virtual Assistant specializing in Shopify, Lazada, and Social Media Management.">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --accent: #2563eb;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --gradient: linear-gradient(135deg, #1e3a8a 0%, #475569 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: var(--text-dark); background-color: #fff; scroll-behavior: smooth; }
+
+        /* Navigation */
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+        .logo { font-size: 1.5rem; font-weight: 700; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; letter-spacing: -0.5px; }
+        .nav-menu { display: flex; list-style: none; gap: 2rem; }
+        .nav-link { text-decoration: none; color: #444; font-weight: 500; font-size: 0.95rem; transition: 0.3s; }
+        .nav-link:hover { color: var(--accent); }
+
+        /* Hero Section */
+        .hero { height: 100vh; background: var(--gradient); display: flex; align-items: center; justify-content: center; text-align: center; color: white; position: relative; padding: 0 1rem; }
+        .hero-content { max-width: 900px; z-index: 2; }
+        .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.2; margin-bottom: 1.5rem; }
+        .hero p { font-size: 1.2rem; margin-bottom: 2.5rem; opacity: 0.9; font-weight: 300; }
+        
+        .btn { padding: 0.8rem 2rem; border-radius: 12px; font-weight: 600; text-decoration: none; transition: 0.3s; display: inline-flex; align-items: center; gap: 0.7rem; font-size: 1rem; cursor: pointer; border: none; }
+        .btn-primary { background: white; color: var(--primary); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .btn-secondary { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.4); margin-left: 10px; }
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+        /* Sections */
+        .section { padding: 80px 2rem; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.2rem; font-weight: 800; margin-bottom: 3.5rem; color: var(--primary); }
+
+        /* About Me Styling */
+        .about-container { display: flex; align-items: center; gap: 4rem; background: var(--bg-light); padding: 4rem; border-radius: 30px; }
+        .about-text h2 { font-size: 2rem; margin-bottom: 1.5rem; color: var(--primary); }
+        .about-text p { font-size: 1.1rem; color: #475569; margin-bottom: 1.5rem; }
+
+        /* Services Grid */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .service-card { background: white; padding: 2.5rem; border-radius: 24px; border: 1px solid #f1f5f9; transition: 0.4s; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); border-color: var(--accent); }
+        .service-icon { font-size: 2rem; color: var(--accent); margin-bottom: 1.2rem; }
+
+        /* Tech Stack Icons */
+        .tools-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem; align-items: center; }
+        .tool-item { text-align: center; transition: 0.3s; width: 120px; }
+        .tool-item:hover { transform: scale(1.1); }
+        .tool-item img { width: 100%; height: 60px; object-fit: contain; margin-bottom: 12px; border-radius: 8px; }
+        .tool-item p { font-size: 0.85rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Portfolio Items */
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .portfolio-item { border-radius: 20px; overflow: hidden; position: relative; background: #000; height: 260px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .portfolio-item img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: 0.5s; }
+        .portfolio-item:hover img { transform: scale(1.05); opacity: 0.3; }
+        .portfolio-overlay { position: absolute; inset: 0; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; color: white; opacity: 0; transition: 0.3s; }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+        /* Contact Section */
+        .contact-box { background: var(--bg-light); padding: 4rem; border-radius: 30px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; }
+        .contact-form { display: grid; gap: 1rem; }
+        .contact-form input, .contact-form textarea { padding: 1rem; border-radius: 12px; border: 1px solid #e2e8f0; font-family: inherit; width: 100%; }
+
+        /* Footer */
+        footer { text-align: center; padding: 3rem; background: #f8fafc; color: #64748b; font-size: 0.9rem; }
+
+        /* Editor UI */
+        #editBtn { position: fixed; bottom: 25px; right: 25px; width: 55px; height: 55px; border-radius: 50%; background: var(--gradient); color: white; border: none; cursor: pointer; z-index: 2000; box-shadow: 0 10px 20px rgba(0,0,0,0.2); font-size: 1.2rem; }
+        #editorPanel { position: fixed; top: 0; right: 0; width: 380px; height: 100%; background: white; z-index: 2100; box-shadow: -10px 0 30px rgba(0,0,0,0.1); padding: 2rem; overflow-y: auto; display: none; }
+        .editor-input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .about-container { flex-direction: column; text-align: center; padding: 2rem; }
+            .contact-box { grid-template-columns: 1fr; padding: 2rem; }
+            .btn-secondary { margin-left: 0; margin-top: 10px; }
+            #editorPanel { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" data-editable="logo">VA AIRA LYN</a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#tools" class="nav-link">Tools</a></li>
+                <li><a href="#portfolio" class="nav-link">Work</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 data-editable="hero-title">Admin &amp; Ecommerce Operations Expert</h1>
+            <p data-editable="hero-subtitle">Helping business owners scale through efficient Shopify/Lazada management and strategic social media growth.</p>
+            <div class="cta-buttons">
+                <a href="#portfolio" class="btn btn-primary"><i class="fas fa-rocket"></i> View Portfolio</a>
+                <a href="#contact" class="btn btn-secondary">Hire Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW ABOUT ME SECTION -->
+    <section id="about" class="section">
+        <div class="about-container">
+            <div class="about-text">
+                <h2 data-editable="about-title">About Me</h2>
+                <p data-editable="about-intro">
+                    Hello! I'm Aira Lyn, an <strong>Electronics Engineering graduate</strong> from the Philippines. With a strong technical background and a keen eye for detail, I transitioned into the digital world to help businesses streamline their operations.
+                </p>
+                <p data-editable="about-passion">
+                    I am deeply passionate about <strong>performing online tasks</strong>, whether it's managing complex e-commerce stores, curating social media content, or organizing data. My engineering training allows me to approach problems logically and ensure that every task I handle is optimized for efficiency and growth.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <h2 class="section-title">Professional Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-shopping-bag service-icon"></i>
+                <h3 data-editable="s1-t">E-commerce Operations</h3>
+                <p data-editable="s1-d">Full store management for Shopify and Lazada, including product listings, inventory synchronization, and shop optimization.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-bullhorn service-icon"></i>
+                <h3 data-editable="s2-t">Social Media Management</h3>
+                <p data-editable="s2-d">Expert handling of Facebook Pages and Meta Business Suite. Content scheduling, engagement, and Canva design.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-user-cog service-icon"></i>
+                <h3 data-editable="s3-t">Admin &amp; Technical Support</h3>
+                <p data-editable="s3-d">Leveraging technical background for efficient data organization, spreadsheet automation, and project management.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools" class="section" style="background-color: #fafafa; border-radius: 50px;">
+        <h2 class="section-title">My Tech Stack</h2>
+        <div class="tools-grid">
+            <div class="tool-item">
+                <img src="https://www.webwork-tracker.com/blog/wp-content/uploads/2022/03/Google-Workspaces.jpg" alt="Google Workspace">
+                <p>Workspace</p>
+            </div>
+            <div class="tool-item">
+                <img src="https://freelogopng.com/images/all_img/1656734858canva-png-logo.png" alt="Canva">
+                <p>Canva</p>
+            </div>
+            <div class="tool-item">
+                <img src="https://cloudpng.com/images/all_img/1747370529_capcut-logo-with-name.png" alt="CapCut">
+                <p>CapCut</p>
+            </div>
+            <div class="tool-item">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.3R3Xo7bjMpJtz-X-LXEV8wHaHa?pid=Api&amp;P=0&amp;h=180" alt="Lazada">
+                <p>Lazada</p>
+            </div>
+            <div class="tool-item">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.DJbLCNILplJtg0TDNwSj-AHaHk?pid=Api&amp;P=0&amp;h=180" alt="Shopify">
+                <p>Shopify</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section">
+        <h2 class="section-title">Featured Work</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800" alt="E-com">
+                <div class="portfolio-overlay">
+                    <h3>E-commerce Management</h3>
+                    <p>Shopify &amp; Lazada store maintenance and product optimization.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&amp;fit=crop&amp;w=800" alt="Social">
+                <div class="portfolio-overlay">
+                    <h3>Social Media Curation</h3>
+                    <p>Meta Business Suite post scheduling and community engagement.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=800" alt="Admin">
+                <div class="portfolio-overlay">
+                    <h3>Data Management</h3>
+                    <p>Administrative support and inventory tracking using Google Sheets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="contact-box">
+            <div>
+                <h2 style="margin-bottom: 1rem;">Let's Talk</h2>
+                <p style="margin-bottom: 2rem;">Ready to take your business to the next level?</p>
+                <p><strong>Email:</strong> <span data-editable="email">aya22cayaga@gmail.com</span></p>
+                <p><strong>Location:</strong> Laguna, Philippines</p>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required="">
+                <input type="email" placeholder="Email Address" required="">
+                <textarea rows="4" placeholder="How can I help you?"></textarea>
+                <button type="submit" class="btn btn-primary" style="background: var(--primary); color: white; width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Aira Lyn | E-commerce Virtual Assistant</p>
+    </footer>
+
+    <!-- Editor UI Elements -->
+    
+    
+
+    
+
+</body></html>
